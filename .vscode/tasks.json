@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "🐍 Start Backend",
+      "type": "shell",
+      "command": "cd backend && pip install -r requirements.txt -q && uvicorn main:app --reload --port 8000",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "tabName": "Backend (Port 8000)"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "⚛️ Start Frontend",
+      "type": "shell",
+      "command": "cd frontend && npm install && npm start",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "tabName": "Frontend (Port 3000)"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🚀 Start Both Servers",
+      "dependsOn": ["🐍 Start Backend", "⚛️ Start Frontend"],
+      "dependsOrder": "parallel",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
